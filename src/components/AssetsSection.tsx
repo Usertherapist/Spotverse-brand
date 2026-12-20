@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
-import { COPY, Lang } from '../data/brandData';
+import { COPY } from '../data/brandData';
 import {
   Shape2D,
   Shape2DName,
   StickerType,
   TactileSticker,
 } from './StickersAndShapes';
-
-interface AssetsSectionProps {
-  lang: Lang;
-}
 
 const STICKERS: StickerType[] = [
   'LOVE',
@@ -33,8 +29,8 @@ const SHAPES: { name: Shape2DName; label: string }[] = [
   { name: 'arch', label: 'Arch' },
 ];
 
-export const AssetsSection: React.FC<AssetsSectionProps> = ({ lang }) => {
-  const t = COPY[lang].assets;
+export const AssetsSection: React.FC = () => {
+  const t = COPY.assets;
   const [shapeTint, setShapeTint] = useState<'warm' | 'subtle' | 'ink'>('warm');
   const [patternMode, setPatternMode] = useState<'subtle' | 'full'>('full');
 

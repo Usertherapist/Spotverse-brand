@@ -19,7 +19,7 @@ export default {
       },
       fontFamily: {
         en: ['"Nunito"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        fa: ['"Vazirmatn"', 'system-ui', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', '"Nunito"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {

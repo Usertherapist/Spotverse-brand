@@ -1,15 +1,11 @@
 import React from 'react';
 import { MapPin, Sparkles, HeartHandshake, MessageCircle, ShieldCheck } from 'lucide-react';
-import { COPY, Lang } from '../data/brandData';
-
-interface PhilosophySectionProps {
-  lang: Lang;
-}
+import { COPY } from '../data/brandData';
 
 const FEATURE_ICONS = [MapPin, Sparkles, HeartHandshake, MessageCircle, ShieldCheck];
 
-export const PhilosophySection: React.FC<PhilosophySectionProps> = ({ lang }) => {
-  const t = COPY[lang].philosophy;
+export const PhilosophySection: React.FC = () => {
+  const t = COPY.philosophy;
 
   return (
     <section id="philosophy" className="py-20 sm:py-28 border-t border-[#FF5E3A]/10">

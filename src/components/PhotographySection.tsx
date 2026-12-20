@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
-import { COPY, GRADIENT_CSS, Lang } from '../data/brandData';
+import { COPY, GRADIENT_CSS } from '../data/brandData';
 import { StickerType, TactileSticker } from './StickersAndShapes';
-
-interface PhotographySectionProps {
-  lang: Lang;
-}
 
 type BlendModeOption = 'soft-light' | 'overlay' | 'screen' | 'normal';
 
-export const PhotographySection: React.FC<PhotographySectionProps> = ({ lang }) => {
-  const t = COPY[lang].photography;
+export const PhotographySection: React.FC = () => {
+  const t = COPY.photography;
   const [blendMode, setBlendMode] = useState<BlendModeOption>('soft-light');
   const [opacity, setOpacity] = useState<number>(0.18);
   const [showStickers, setShowStickers] = useState<boolean>(true);

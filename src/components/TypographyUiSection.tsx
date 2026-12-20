@@ -1,13 +1,9 @@
 import React, { useState } from 'react';
 import { Sparkles, MapPin, Heart, ShieldCheck } from 'lucide-react';
-import { COPY, Lang } from '../data/brandData';
+import { COPY } from '../data/brandData';
 
-interface TypographyUiSectionProps {
-  lang: Lang;
-}
-
-export const TypographyUiSection: React.FC<TypographyUiSectionProps> = ({ lang }) => {
-  const t = COPY[lang].uiType;
+export const TypographyUiSection: React.FC = () => {
+  const t = COPY.uiType;
   const [pressCount, setPressCount] = useState(0);
 
   return (
@@ -25,49 +21,47 @@ export const TypographyUiSection: React.FC<TypographyUiSectionProps> = ({ lang }
           </p>
         </div>
 
-        {/* Typography Specimens */}
+        {/* Typography Specimens (English Display + UI Body) */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="card-tactile" dir="ltr">
+          <div className="card-tactile">
             <div className="flex items-center justify-between mb-6">
               <span className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF1ED] text-[#FF5E3A]">
-                English · LTR
+                Display &amp; Headings
               </span>
               <span className="font-mono text-xs text-[#6E555E]">700 / 800 / 900</span>
             </div>
             <div className="font-en text-4xl sm:text-5xl font-black text-[#2D1B22] tracking-tight leading-tight">
-              {t.enSpecimen}
+              {t.displaySpecimen}
             </div>
             <p className="mt-4 font-en text-sm text-[#6E555E]">
               Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz · 0123456789
             </p>
             <div className="mt-6 pt-5 border-t border-[#FF5E3A]/10 flex flex-wrap items-center justify-between gap-2">
               <span className="font-en font-extrabold text-sm text-[#2D1B22]">
-                {t.enFontName}
+                {t.displayFontName}
               </span>
-              <span className="text-xs text-[#6E555E]">{t.enFontRole}</span>
+              <span className="text-xs text-[#6E555E]">{t.displayFontRole}</span>
             </div>
           </div>
 
-          <div className="card-tactile" dir="rtl">
+          <div className="card-tactile">
             <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFF1ED] text-[#FF5E3A] font-fa">
-                فارسی · RTL
+              <span className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF1ED] text-[#D61F69]">
+                Interface &amp; Body
               </span>
-              <span className="font-mono text-xs text-[#6E555E]" dir="ltr">
-                Bold / ExtraBold
-              </span>
+              <span className="font-mono text-xs text-[#6E555E]">500 / 600 / 700</span>
             </div>
-            <div className="font-fa text-3xl sm:text-4xl font-black text-[#2D1B22] leading-snug">
-              {t.faSpecimen}
+            <div className="font-body text-3xl sm:text-4xl font-bold text-[#2D1B22] tracking-tight leading-snug">
+              {t.bodySpecimen}
             </div>
-            <p className="mt-4 font-fa text-sm text-[#6E555E]">
-              ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی · ۰۱۲۳۴۵۶۷۸۹
+            <p className="mt-4 font-body text-sm text-[#6E555E] leading-relaxed">
+              Designed for warm legibility across mobile cards, chat threads, and curated spot descriptions at every screen size.
             </p>
             <div className="mt-6 pt-5 border-t border-[#FF5E3A]/10 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-fa font-extrabold text-sm text-[#2D1B22]">
-                {t.faFontName}
+              <span className="font-body font-extrabold text-sm text-[#2D1B22]">
+                {t.bodyFontName}
               </span>
-              <span className="font-fa text-xs text-[#6E555E]">{t.faFontRole}</span>
+              <span className="text-xs text-[#6E555E]">{t.bodyFontRole}</span>
             </div>
           </div>
         </div>
@@ -135,7 +129,6 @@ export const TypographyUiSection: React.FC<TypographyUiSectionProps> = ({ lang }
                 {t.specs.map((spec) => (
                   <span
                     key={spec}
-                    dir="ltr"
                     className="font-mono text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#FFF9F7] text-[#2D1B22] border border-[#FF5E3A]/15"
                   >
                     {spec}

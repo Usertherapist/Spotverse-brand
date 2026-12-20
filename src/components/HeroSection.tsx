@@ -2,14 +2,10 @@ import React, { useState } from 'react';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import { SpotverseAppIcon } from './SpotverseLogo';
 import { Shape2D, TactileSticker } from './StickersAndShapes';
-import { COPY, Lang } from '../data/brandData';
+import { COPY } from '../data/brandData';
 
-interface HeroSectionProps {
-  lang: Lang;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
-  const t = COPY[lang].hero;
+export const HeroSection: React.FC = () => {
+  const t = COPY.hero;
   const [heroVariant, setHeroVariant] = useState<'orange' | 'gradient'>('gradient');
 
   return (

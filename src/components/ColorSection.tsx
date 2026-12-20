@@ -3,7 +3,6 @@ import { Copy } from 'lucide-react';
 import {
   COPY,
   GRADIENT_CSS,
-  Lang,
   NEUTRAL_COLORS,
   VARIATION_A_COLORS,
   VARIATION_B_STOPS,
@@ -11,12 +10,11 @@ import {
 } from '../data/brandData';
 
 interface ColorSectionProps {
-  lang: Lang;
   onCopy: (value: string) => void;
 }
 
-export const ColorSection: React.FC<ColorSectionProps> = ({ lang, onCopy }) => {
-  const t = COPY[lang].colors;
+export const ColorSection: React.FC<ColorSectionProps> = ({ onCopy }) => {
+  const t = COPY.colors;
 
   const renderSwatch = (color: ColorToken) => (
     <button
@@ -52,9 +50,9 @@ export const ColorSection: React.FC<ColorSectionProps> = ({ lang, onCopy }) => {
       </div>
       <div className="p-5">
         <div className="font-extrabold text-[#2D1B22] text-sm sm:text-base">
-          {color.name[lang]}
+          {color.name}
         </div>
-        <div className="text-xs text-[#6E555E] mt-0.5">{color.role[lang]}</div>
+        <div className="text-xs text-[#6E555E] mt-0.5">{color.role}</div>
         <div className="mt-3 font-mono text-[11px] text-[#6E555E]/80">
           RGB ({color.rgb})
         </div>

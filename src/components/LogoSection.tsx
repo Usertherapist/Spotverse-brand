@@ -5,16 +5,12 @@ import {
   SpotverseMark,
   buildSpotverseSvgDownload,
 } from './SpotverseLogo';
-import { COPY, Lang } from '../data/brandData';
-
-interface LogoSectionProps {
-  lang: Lang;
-}
+import { COPY } from '../data/brandData';
 
 type LogoTab = 'solid' | 'gradient' | 'grid' | 'anatomy';
 
-export const LogoSection: React.FC<LogoSectionProps> = ({ lang }) => {
-  const t = COPY[lang].logo;
+export const LogoSection: React.FC = () => {
+  const t = COPY.logo;
   const [activeTab, setActiveTab] = useState<LogoTab>('gradient');
 
   const handleDownloadSvg = () => {

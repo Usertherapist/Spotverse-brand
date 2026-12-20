@@ -1,14 +1,9 @@
 import React from 'react';
 import { SpotverseAppIcon } from './SpotverseLogo';
-import { COPY, Lang } from '../data/brandData';
+import { COPY } from '../data/brandData';
 
-interface NavbarProps {
-  lang: Lang;
-  onToggleLang: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
-  const t = COPY[lang].nav;
+export const Navbar: React.FC = () => {
+  const t = COPY.nav;
 
   const links = [
     { href: '#philosophy', label: t.philosophy },
@@ -53,18 +48,10 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
           ))}
         </nav>
 
-        <button
-          type="button"
-          onClick={onToggleLang}
-          aria-label="Toggle language"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border-2 border-[#FF5E3A]/20 text-xs font-extrabold text-[#2D1B22] hover:border-[#FF5E3A] transition-all active:translate-y-0.5 shadow-[0_3px_0_rgba(255,94,58,0.14)]"
-        >
-          <span className={lang === 'en' ? 'text-[#FF5E3A]' : 'text-[#6E555E]'}>EN</span>
-          <span className="text-[#2D1B22]/25">/</span>
-          <span className={lang === 'fa' ? 'text-[#FF5E3A] font-fa' : 'text-[#6E555E] font-fa'}>
-            فارسی
-          </span>
-        </button>
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#FF5E3A]/15 text-xs font-extrabold text-[#6E555E]">
+          <span className="w-2 h-2 rounded-full bg-[#FF5E3A]" />
+          <span>{t.badge}</span>
+        </span>
       </div>
     </header>
   );
